@@ -1,9 +1,15 @@
-import React from 'react';
-import { services } from '../data/mockData';
-import { PiWrench, PiCalendarCheck, PiHardDrives, PiGlobe, PiHouse } from 'react-icons/pi';
+import React, { useState, useEffect } from 'react';
+import { servicesAPI } from '../services/api.service';
+import { PiWrench, PiCalendarCheck, PiHardDrives, PiGlobe, PiHouse, PiToolbox, PiLaptop, PiPrinter } from 'react-icons/pi';
 
 // Map icon strings to components
 const iconMap = {
+    'FaTools': PiToolbox,
+    'FaLaptop': PiLaptop,
+    'FaNetworkWired': PiGlobe,
+    'FaPrint': PiPrinter,
+    'FaUserTie': PiHouse,
+    'FaDatabase': PiHardDrives,
     'wrench': PiWrench,
     'calendar': PiCalendarCheck,
     'hard-drive': PiHardDrives,
@@ -12,6 +18,45 @@ const iconMap = {
 };
 
 const Services = () => {
+    const [services, setServices] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        const fetchServices = async () => {
+            try {
+                setLoading(true);
+                const response = await servicesAPI.getAll();
+                setServices(response.data.services || []);
+                setError(null);
+            } catch (err) {
+                console.error('Error fetching services:', err);
+                setError('Failed to load services. Please try again later.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchServices();
+    }, []);
+
+    if (loading) {
+        return (
+            <div className="container" style={{ padding: '4rem 1rem', textAlign: 'center' }}>
+                <h2>Loading services...</h2>
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="container" style={{ padding: '4rem 1rem', textAlign: 'center', color: '#ef4444' }}>
+                <h2>Error</h2>
+                <p>{error}</p>
+            </div>
+        );
+    }
+
     return (
         <div className="container" style={{ padding: '4rem 1rem' }}>
             <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
@@ -32,7 +77,7 @@ const Services = () => {
                     const IconComponent = iconMap[service.icon] || PiWrench;
 
                     return (
-                        <div key={service.id} className="card service-card">
+                        <div key={service._id} className="card service-card">
                             <div style={{
                                 color: 'var(--color-primary)',
                                 fontSize: '2.5rem',
@@ -49,7 +94,7 @@ const Services = () => {
                             </div>
                             <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{service.title}</h3>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '1rem', minHeight: '3rem' }}>
-                                {service.desc}
+                                {service.description}
                             </p>
                             <div style={{
                                 display: 'flex',
@@ -60,7 +105,7 @@ const Services = () => {
                                 borderTop: '1px solid var(--color-border)'
                             }}>
                                 <span style={{ fontWeight: '600', color: 'var(--color-secondary)' }}>
-                                    {service.price}
+                                    ₹{service.price.min} - ₹{service.price.max}
                                 </span>
                                 <a href="/booking" className="btn btn-sm btn-outline-primary">Book Now</a>
                             </div>
