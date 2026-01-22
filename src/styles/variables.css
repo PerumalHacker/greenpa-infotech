@@ -1,0 +1,52 @@
+:root {
+  /* Brand Colors */
+  --color-primary: #10B981; /* Tech Green */
+  --color-primary-dark: #059669;
+  --color-primary-light: #6EE7B7;
+  --color-secondary: #1F2937; /* Dark Charcoal */
+  --color-accent: #FFFFFF;
+  
+  /* Backgrounds */
+  --bg-body: #F9FAFB;
+  --bg-card: #FFFFFF;
+  --bg-dark: #111827;
+  
+  /* Text */
+  --text-main: #1F2937;
+  --text-muted: #6B7280;
+  --text-light: #F3F4F6;
+  
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  
+  /* Borders & Shadows */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(16, 185, 129, 0.4); /* Green glow for futuristic feel */
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+}
+
+[data-theme='dark'] {
+  --bg-body: #0F172A; /* Deep Blue/Black */
+  --bg-card: #1E293B;
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+}
