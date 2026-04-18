@@ -101,10 +101,13 @@ const Navbar = () => {
                             <span className="badge">0</span>
                         </Link>
 
-                        <Link href="/login" className="action-item login-btn">
-                            <PiUser className="icon" />
-                            <span>Login</span>
-                        </Link>
+                        {/* Login functionality temporarily hidden for deployment */}
+                        {false && (
+                            <Link href="/login" className="action-item login-btn">
+                                <PiUser className="icon" />
+                                <span>Login</span>
+                            </Link>
+                        )}
 
                         <button className="mobile-menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                             {isMenuOpen ? <PiX /> : <PiList />}

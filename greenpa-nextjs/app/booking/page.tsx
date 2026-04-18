@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import servicesData from '../../data/services.json';
+import appConfig from '../../data/config.json';
 
 export default function BookingPage() {
     const [formData, setFormData] = useState({
@@ -11,19 +13,66 @@ export default function BookingPage() {
         date: '',
         message: ''
     });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null, message: string }>({ type: null, message: '' });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        alert('Booking submitted! We will contact you shortly.');
-        // Reset form
-        setFormData({
-            name: '',
-            email: '',
-            phone: '',
-            service: '',
-            date: '',
-            message: ''
-        });
+        setIsSubmitting(true);
+        setSubmitStatus({ type: null, message: '' });
+
+        const scriptUrl = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_URL;
+        
+        if (!scriptUrl) {
+            console.warn("Google Sheets URL not configured.");
+            setSubmitStatus({ 
+                type: 'error', 
+                message: 'System configuration missing. Please try booking via phone or email.' 
+            });
+            setIsSubmitting(false);
+            return;
+        }
+
+        try {
+            // We use FormData because Google Apps Script handles it well without CORS preflight issues
+            const data = new FormData();
+            data.append('name', formData.name);
+            data.append('email', formData.email);
+            data.append('phone', formData.phone);
+            data.append('service', formData.service);
+            data.append('date', formData.date);
+            data.append('message', formData.message);
+
+            await fetch(scriptUrl, {
+                method: 'POST',
+                body: data,
+                mode: 'no-cors' // Bypasses CORS restrictions for Google Apps Script
+            });
+
+            // With no-cors, we won't get a readable response back, so we assume success if no network error
+            setSubmitStatus({ 
+                type: 'success', 
+                message: 'Booking submitted successfully! We will contact you shortly.' 
+            });
+            
+            // Reset form
+            setFormData({
+                name: '',
+                email: '',
+                phone: '',
+                service: '',
+                date: '',
+                message: ''
+            });
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            setSubmitStatus({ 
+                type: 'error', 
+                message: 'Failed to submit booking. Please try again or contact us directly.' 
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -81,11 +130,9 @@ export default function BookingPage() {
                                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                                 >
                                     <option value="">Select a service</option>
-                                    <option value="on-site-repair">On-site Repair</option>
-                                    <option value="annual-maintenance">Annual Maintenance</option>
-                                    <option value="data-recovery">Data Recovery</option>
-                                    <option value="networking">Enterprise Networking</option>
-                                    <option value="home-office-setup">Home Office Setup</option>
+                                    {servicesData.map(service => (
+                                        <option key={service.id} value={service.title}>{service.title}</option>
+                                    ))}
                                 </select>
                             </div>
 
@@ -112,14 +159,22 @@ export default function BookingPage() {
                             />
                         </div>
 
-                        <button type="submit" className="btn-submit">Submit Booking Request</button>
+                        {submitStatus.message && (
+                            <div className={`status-message ${submitStatus.type}`}>
+                                {submitStatus.message}
+                            </div>
+                        )}
+
+                        <button type="submit" className="btn-submit" disabled={isSubmitting}>
+                            {isSubmitting ? 'Submitting...' : 'Submit Booking Request'}
+                        </button>
                     </form>
 
                     <div className="info-sidebar">
                         <h3>Quick Contact</h3>
-                        <p><strong>Phone:</strong> +91 98765 43210</p>
-                        <p><strong>Email:</strong> service@greenpa.com</p>
-                        <p><strong>Hours:</strong> Mon-Sat, 9 AM - 7 PM</p>
+                        <p><strong>Phone:</strong> {appConfig.contact.phone}</p>
+                        <p><strong>Email:</strong> {appConfig.contact.email}</p>
+                        <p><strong>Hours:</strong> {appConfig.contact.hours}</p>
 
                         <h3 style={{ marginTop: '2rem' }}>What to Expect</h3>
                         <ul>
@@ -221,9 +276,35 @@ export default function BookingPage() {
           transition: all 0.2s;
         }
 
-        .btn-submit:hover {
+        .btn-submit:hover:not(:disabled) {
           background: #059669;
           transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+          background: #9ca3af;
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+
+        .status-message {
+          padding: 1rem;
+          border-radius: 8px;
+          margin-bottom: 1.5rem;
+          font-weight: 500;
+          text-align: center;
+        }
+
+        .status-message.success {
+          background-color: #d1fae5;
+          color: #065f46;
+          border: 1px solid #10b981;
+        }
+
+        .status-message.error {
+          background-color: #fee2e2;
+          color: #991b1b;
+          border: 1px solid #ef4444;
         }
 
         .info-sidebar {
