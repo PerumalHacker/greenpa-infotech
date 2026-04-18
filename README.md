@@ -1,209 +1,129 @@
-# Greenpa Infotech - Monorepo
+# Greenpa Infotech - Next.js Application
 
-## 🎉 Successfully Migrated to Next.js!
+A modern e-commerce and service booking platform for IT products and services, built with Next.js 16, React 19, and TypeScript.
 
-This repository contains the complete Greenpa Infotech platform with both frontend and backend.
+## 🚀 Features
 
----
+- **Product Catalog**: Browse computers, laptops, printers, and accessories
+- **Category Filtering**: Easy navigation through product categories
+- **IT Services**: Book professional IT services like repairs, maintenance, networking
+- **Service Booking**: Schedule appointments for IT services
+- **Responsive Design**: Mobile-friendly interface
+- **Mock Data**: Uses JSON files for data (ready for API integration)
 
 ## 📁 Project Structure
 
 ```
-greenpa-infotech/
-├── greenpa-nextjs/          ⭐ MAIN FRONTEND (Next.js 16 - USE THIS)
-│   ├── app/                 # All pages and routes
-│   ├── components/          # Reusable components
-│   ├── data/               # Mock data (JSON files)
-│   ├── README.md           # Frontend documentation
-│   └── SETUP-GUIDE.md      # Quick setup guide
-│
-├── backend/                 # Node.js API (keep as is)
-│   └── ...                 # Backend code
-│
-└── README.md               # This file
+greenpa-nextjs/
+├── app/                    # Next.js App Router pages
+│   ├── about/             # About page
+│   ├── booking/           # Service booking page
+│   ├── cart/              # Shopping cart
+│   ├── category/[slug]/   # Dynamic category pages
+│   ├── faq/               # FAQ page
+│   ├── login/             # Login page
+│   ├── products/          # Products listing page
+│   ├── services/          # Services page
+│   ├── layout.tsx         # Root layout with Navbar/Footer
+│   ├── page.tsx           # Home page
+│   └── globals.css        # Global styles
+├── components/            # Reusable components
+│   ├── Navbar.jsx         # Navigation component
+│   └── Footer.jsx         # Footer component
+├── data/                  # Mock data (JSON files)
+│   ├── categories.json    # Product categories
+│   ├── products.json      # Products data
+│   └── services.json      # IT services data
+└── public/               # Static assets
+
 ```
 
----
+## 🛠️ Technologies
 
-## 🚀 Quick Start
+- **Next.js 16** - React framework with App Router
+- **React 19** - UI library
+- **TypeScript** - Type safety
+- **Framer Motion** - Animations
+- **React Icons** - Icon library
 
-### Frontend (Next.js):
+## 📦 Installation
 
+1. Navigate to the project directory:
 ```bash
-# Navigate to Next.js project
 cd greenpa-nextjs
+```
 
-# Install dependencies (already done)
+2. Install dependencies:
+```bash
 npm install
-
-# Start development server
-npm run dev
-
-# Open http://localhost:3000
 ```
 
-### Backend (if needed):
-
+3. Run the development server:
 ```bash
-# Navigate to backend
-cd backend
-
-# Follow backend setup instructions
-```
-
----
-
-## ✅ Migration Complete!
-
-### What Changed:
-- ✅ **Old Vite/React** → **New Next.js 16**
-- ✅ **Mock data** using JSON files (easy to replace with API)
-- ✅ **All pages** migrated and working
-- ✅ **9 functional pages** including home, products, services, etc.
-- ✅ **Modern tech stack** (React 19, TypeScript, Framer Motion)
-- ✅ **Production ready** - can deploy immediately
-
-### What Was Removed:
-- ❌ Old `src/` directory
-- ❌ Old `node_modules` (root level)
-- ❌ Vite configuration files
-- ❌ Old React Router setup
-
----
-
-## 📂 What's in `/greenpa-nextjs`?
-
-### Pages (9 total):
-1. **Home** - Hero, categories, products, services
-2. **Products** - All products with filtering
-3. **Category** - Dynamic category pages
-4. **Services** - IT services listing
-5. **Booking** - Service booking form
-6. **Cart** - Shopping cart
-7. **About** - Company info
-8. **FAQ** - Questions & answers
-9. **Login** - Authentication form
-
-### Mock Data:
-- **5 categories** (computers, laptops, printers, accessories, services)
-- **24 products** with prices, ratings, images
-- **5 IT services** with descriptions
-
-### Components:
-- Navbar with dropdown menus
-- Footer with links
-- All responsive and animated
-
----
-
-## 🎯 Current Status
-
-| Feature | Status |
-|---------|--------|
-| Frontend Migration | ✅ Complete |
-| Mock Data | ✅ Complete |
-| All Pages | ✅ Working |
-| Responsive Design | ✅ Working |
-| Animations | ✅ Working |
-| Production Build | ✅ Ready |
-| Backend API | 🔄 Keep existing |
-
----
-
-## 📚 Documentation
-
-- **Frontend Setup**: `greenpa-nextjs/SETUP-GUIDE.md`
-- **Frontend README**: `greenpa-nextjs/README.md`
-- **Migration Summary**: `greenpa-nextjs/MIGRATION-SUMMARY.md`
-
----
-
-## 🔧 Development Workflow
-
-### For Frontend Development:
-```bash
-cd greenpa-nextjs
 npm run dev
 ```
 
-### For Backend Development:
-```bash
-cd backend
-# Follow your backend setup
-```
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-### Build for Production:
-```bash
-cd greenpa-nextjs
-npm run build
-npm run start
-```
+## 🔧 Available Scripts
 
----
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
 
-## 🌐 Deployment
+## 📊 Mock Data
 
-### Frontend (Next.js):
-- **Recommended**: Vercel (automatic Next.js optimization)
-- **Alternatives**: Netlify, AWS Amplify, Cloudflare Pages
+The application uses JSON files for data located in the `/data` directory:
 
-### Backend:
-- Keep your existing backend deployment
+- **categories.json**: Product categories with icons and colors
+- **products.json**: All products with pricing, ratings, and images
+- **services.json**: IT services offerings
 
----
+You can easily replace these with API calls when ready.
 
 ## 🎨 Customization
 
-### Change Colors:
-Edit `greenpa-nextjs/app/globals.css`
+### Colors
+Main colors are defined in `globals.css`:
+- Primary: #10b981 (Green)
+- Secondary: #3b82f6 (Blue)
+- Dark: #1f2937
 
-### Update Mock Data:
-Edit files in `greenpa-nextjs/data/`:
-- `categories.json`
-- `products.json`
-- `services.json`
+### Adding New Pages
+Create a new folder in `/app` directory with a `page.tsx` file.
 
-### Add New Pages:
-Create folder in `greenpa-nextjs/app/[page-name]/page.tsx`
+### Adding New Products/Services
+Edit the JSON files in the `/data` directory.
 
----
+## 🚀 Deployment
 
-## 📞 Next Steps
+This is ready to deploy on:
+- Vercel (recommended for Next.js)
+- Netlify
+- Any Node.js hosting platform
 
-### Immediate:
-1. ✅ Browse the site at http://localhost:3000
-2. ✅ Review all pages
-3. ✅ Check mock data
-4. ✅ Test responsive design
+## 📱 Responsive Design
 
-### Soon:
-1. 🔄 Connect to backend API (replace mock data)
-2. 🔄 Implement authentication
-3. 🔄 Add shopping cart functionality
-4. 🔄 Set up payment gateway
-5. 🔄 Deploy to production
+The application is fully responsive with breakpoints at:
+- Mobile: < 768px
+- Desktop: >= 769px
 
----
+## 🔜 Future Enhancements
 
-## 🎊 Success!
+- User authentication
+- Shopping cart functionality
+- Payment integration
+- Backend API integration
+- Admin dashboard
+- Order management
 
-Your Greenpa Infotech platform is now:
-- ✅ Running on Next.js 16 (latest)
-- ✅ Using React 19
-- ✅ TypeScript enabled
-- ✅ Production-ready
-- ✅ Fully responsive
-- ✅ SEO optimized
+## 📄 License
 
-**Ready to build amazing features! 🚀**
+This project is for Greenpa Infotech.
 
----
+## 📞 Contact
 
-## 📞 Support
-
-For questions or issues:
-1. Check documentation in `/greenpa-nextjs`
-2. Review the code examples
-3. Check Next.js documentation
-
-**Happy coding! 💚**
+For support or inquiries:
+- Phone: +91 98765 43210
+- Email: info@greenpa.com
+- Address: No. 123, Anna Salai, T. Nagar, Chennai - 600017
