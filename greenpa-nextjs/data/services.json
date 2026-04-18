@@ -1,0 +1,37 @@
+[
+    {
+        "id": "1",
+        "title": "On-site Repair",
+        "desc": "Expert technicians at your doorstep within 24 hours.",
+        "icon": "wrench",
+        "price": "Starts @ ₹499"
+    },
+    {
+        "id": "2",
+        "title": "Annual Maintenance",
+        "desc": "Comprehensive coverage for your Office IT infrastructure.",
+        "icon": "calendar",
+        "price": "Custom Plans"
+    },
+    {
+        "id": "3",
+        "title": "Data Recovery",
+        "desc": "Secure data retrieval from damaged hard drives & SSDs.",
+        "icon": "hard-drive",
+        "price": "Assessment Free"
+    },
+    {
+        "id": "4",
+        "title": "Enterprise Networking",
+        "desc": "Setup & Support for Servers, Switches, and Routers.",
+        "icon": "globe",
+        "price": "Project Basis"
+    },
+    {
+        "id": "5",
+        "title": "Home Office Setup",
+        "desc": "Complete WFH infrastructure planning and installation.",
+        "icon": "house",
+        "price": "Starts @ ₹1999"
+    }
+]

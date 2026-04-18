@@ -1,0 +1,42 @@
+[
+    {
+        "id": "1",
+        "name": "Computers",
+        "icon": "PiDesktop",
+        "count": "120+",
+        "slug": "computers",
+        "color": "#10B981"
+    },
+    {
+        "id": "2",
+        "name": "Laptops",
+        "icon": "PiLaptop",
+        "count": "80+",
+        "slug": "laptops",
+        "color": "#3B82F6"
+    },
+    {
+        "id": "3",
+        "name": "Printers",
+        "icon": "PiPrinter",
+        "count": "40+",
+        "slug": "printers",
+        "color": "#F59E0B"
+    },
+    {
+        "id": "4",
+        "name": "Accessories",
+        "icon": "PiWrench",
+        "count": "150+",
+        "slug": "accessories",
+        "color": "#6366F1"
+    },
+    {
+        "id": "5",
+        "name": "Services",
+        "icon": "PiWrench",
+        "count": "Available",
+        "slug": "services",
+        "color": "#EF4444"
+    }
+]
